@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Comunicación - Alumno</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- CSS desde CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+  <style>
+    body { background: #f4f6f9; }
+  </style>
+</head>
+<body class="hold-transition">
+
+  <div class="content-wrapper" style="min-height: 100vh;">
+    <!-- Encabezado de contenido -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <h1 class="mb-0">Comunicación</h1>
+        <small class="text-muted">Mensajes y notificaciones</small>
+      </div>
+    </section>
+
+    <!-- Contenido principal -->
+    <section class="content">
+      <div class="container-fluid">
+
+        <div class="card">
+          <div class="card-body">
+            <ul class="list-group" id="lstMensajes"></ul>
+            <div class="mt-3 text-right">
+              <button class="btn btn-success" id="btnLeido">
+                <i class="fas fa-check"></i> Marcar como leído
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- JS desde CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+    const mensajes = [
+      {id:1, asunto:"Bienvenido al curso A1", fecha:"2025-08-18"},
+      {id:2, asunto:"Cambio de horario grupo B2", fecha:"2025-08-19"},
+      {id:3, asunto:"Factura emitida Ago-2025", fecha:"2025-08-01"}
+    ];
+
+    $(function() {
+      // Render de la lista
+      mensajes.forEach(m => {
+        $('#lstMensajes').append(
+          `<li class="list-group-item d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-envelope mr-2"></i>${m.asunto}</span>
+            <span class="badge badge-light">${m.fecha}</span>
+          </li>`
+        );
+      });
+
+      // Acción: marcar como leído (demo)
+      $('#btnLeido').on('click', () => {
+        Swal.fire('Listo', 'Mensajes marcados como leídos (demo).', 'success');
+      });
+    });
+  </script>
+</body>
+</html>
